@@ -1,0 +1,14 @@
+{
+    "name": "芙蓉",
+    "star": 3,
+    "cost": "15->17",
+    "replaceTime": 70,
+    "skills":{
+        "1":{
+            "name": "治疗强化·α型",
+            "description": "攻击力+10%"
+        }
+    },
+    "job":"医疗",
+    "elitization":1
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明日方舟编队助记器</title>
+    <style>
+        #sidebar
+        {
+            border: solid black 1px;
+            width:fit-content;
+            display: inline-flex;
+            flex-direction: column;
+        }
+        #member-container
+        {
+            /* border: solid black 1px; */
+            /* width:fit-content; */
+            display: inline-flex;
+            flex-direction: column;
+        }
+        #inspector
+        {
+            display: inline-flex;
+            border: solid black 1px;
+            flex-direction: column;
+        }
+        .member{
+            border: solid black 1px;
+            display: inline-flex;
+            flex-direction: column;
+        }
+        .member:hover{
+            cursor: pointer;
+            background-color: orange;
+        }
+        .member-click{
+            border: solid black 1px;
+            display: inline-flex;
+            flex-direction: column;
+            background-color: orange;
+        }
+        .biandui-item:hover{
+            background-color: orange;
+            cursor: pointer;
+        }
+        .biandui-item-click{
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+    <p>推荐和<a href="https://map.ark-nights.com/" target="_blank">[PRTS.Map]地图查看和作战规划工具 [已更新摆放障碍物测试版~]</a>一起使用</p>
+    <p>保存到浏览器，便于下次继续编辑(localStorage)，保存到本地，便于数据转移(json)</p>
+    <div>
+        <button onclick="add()">添加编队</button>
+        <button onclick="downloadBianDuiAll()">下载所有编队到本地</button>
+    </div>
+    <ol id="sidebar">
+    </ol>
+    <div id="member-container">
+        <div id="up-row">
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+        </div>
+        <div id="down-row">
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+            <div class="member">
+                <p>{{干员名称}}</p>
+                <p>{{职业}} {{星级}}</p>
+                <p>{{再部署时间}}</p>
+                <p>{{精英化状态}}</p>
+                <p>{{技能编号}} {{技能名称}}</p>
+                <p>{{cost}}</p>
+            </div>
+        </div>
+        
+    </div>
+    <!-- 属性观察器 -->
+    <div id="inspector">
+        <p>干员名称</p>
+        <select id="select-name">
+            <!-- 可用mulit属性做职业分类 -->
+            <option value="德克萨斯">德克萨斯</option>
+            <option value="玫兰莎">玫兰莎</option>
+            <option value="克洛丝">克洛丝</option>
+            <option value="米格鲁">米格鲁</option>
+            <option value="芙蓉">芙蓉</option>
+            <option value="梓兰">梓兰</option>
+            <option value="杜林">杜林</option>
+            <option value="炎熔">炎熔</option>
+            <option value="阿消">阿消</option>
+            
+        </select>
+        <p>技能编号</p>
+        <select id="select-skill">
+            <option value="1">技能1</option>
+            <option value="2">技能2</option>
+            <option value="3">技能3</option>
+        </select>
+        <p>精英化等级</p>
+        <select id="select-elite">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+        </select>
+        <button onclick="commit()">提交</button>
+    </div>
+    <script>
+        const wiki = "https://prts.wiki/w/";
+        const STORAGE_KEY = "arkBianduiList";
+    
+        // 全局变量
+        let allBianDuiArray = [];               // 所有编队对象数组
+        const sidebar = document.getElementById("sidebar");
+        let currentSelectedBiandui = null;      // 当前选中的编队对象
+        let currentSelectedBianduiIndex = -1;   // 当前选中的编队索引
+        let currentSelectedMember = null;        // 当前选中的干员格子 DOM
+        let currentSelectedMemberIndex = -1;     // 当前选中的干员格子索引 (0-11)
+    
+        // 干员索引（职业 -> 干员名列表）
+        const ganyuanIndex = {
+            "先锋": ["德克萨斯"],
+            "近卫": ["玫兰莎"],
+            "狙击": ["克洛丝"],
+            "重装": ["米格鲁"],
+            "医疗": ["芙蓉"],
+            "辅助": ["梓兰"],
+            "术师": ["杜林", "炎熔"],
+            "特种": ["阿消"]
+        };
+    
+        // 编队类
+        class Biandui {
+            constructor(name) {
+                this.name = name;
+                this.member = new Array(12).fill(null); // 固定12个位置，初始为空
+            }
+        }
+    
+        // 干员成员类
+        class Member {
+            constructor(json, selectedSkill, selectedElite) {
+                this.name = json.name;
+                this.job = json.job;
+                this.star = json.star;
+                this.replaceTime = json.replaceTime;
+                this.cost = json.cost;
+                this.selectedSkill = selectedSkill;      // 技能编号 "1","2","3"
+                this.selectedElite = selectedElite;      // 精英等级 "0","1","2"
+                // 从 json.skills 中根据 selectedSkill 找到技能名称
+                //const skillObj = json.skills?.find(s => s.id == selectedSkill);
+                //this.skillName = skillObj ? skillObj.name : "未知技能";
+            }
+        }
+    
+        // ========== 初始化加载 ==========
+        function loadFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    // 将普通对象转换为 Biandui 实例（包含 member 数组中的 Member 实例）
+                    allBianDuiArray = parsed.map(b => {
+                        const bd = new Biandui(b.name);
+                        bd.member = (b.member || []).map(m => m ? Object.assign(new Member({}, "", ""), m) : null);
+                        return bd;
+                    });
+                } catch (e) {
+                    console.error("读取存储失败", e);
+                    allBianDuiArray = [];
+                }
+            } else {
+                allBianDuiArray = [];
+            }
+            renderSidebar();
+            // 如果有编队，默认选中第一个
+            if (allBianDuiArray.length > 0) {
+                selectBiandui(0);
+            } else {
+                clearMemberDisplay();
+            }
+        }
+    
+        // 保存到 localStorage
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(allBianDuiArray));
+        }
+    
+        // ========== 侧边栏渲染 ==========
+        function renderSidebar() {
+            sidebar.innerHTML = ""; // 清空
+            allBianDuiArray.forEach((bd, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `${bd.name} <button class="save-browser">保存到浏览器</button> <button class="save-local">保存到本地</button><button class="delete">删除编队</button>`;
+                // 点击 li 选中编队
+                li.addEventListener("click", (e) => {
+                    // 如果点击的是按钮，不触发编队选中（由按钮自己处理）
+                    if (e.target.tagName === "BUTTON") return;
+                    selectBiandui(index);
+                });
+                // 保存到浏览器按钮
+                li.querySelector(".save-browser").addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    saveBianDuiBrowser(index);
+                });
+                // 保存到本地（下载）
+                li.querySelector(".save-local").addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    downloadBianDui(index);
+                });
+                // 删除按钮
+                li.querySelector(".delete").addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    deleteBianDui(index);
+                });
+                sidebar.appendChild(li);
+            });
+            // 高亮当前选中的编队
+            if (currentSelectedBianduiIndex >= 0 && currentSelectedBianduiIndex < sidebar.children.length) {
+                sidebar.children[currentSelectedBianduiIndex].classList.add("biandui-item-click");
+            }
+        }
+    
+        // 选中某个编队
+        function selectBiandui(index) {
+            // 移除所有高亮
+            Array.from(sidebar.children).forEach(li => li.classList.remove("biandui-item-click"));
+            // 设置当前选中
+            currentSelectedBianduiIndex = index;
+            currentSelectedBiandui = allBianDuiArray[index];
+            sidebar.children[index].classList.add("biandui-item-click");
+            // 更新格子显示
+            updateMemberDisplayFromBiandui();
+        }
+    
+        // 根据当前选中的编队更新12个格子的显示
+        function updateMemberDisplayFromBiandui() {
+            const members = document.getElementsByClassName("member");
+            if (!currentSelectedBiandui) {
+                // 没有选中编队，全部格子清空为占位符
+                for (let i = 0; i < members.length; i++) {
+                    setMemberPlaceholder(members[i]);
+                }
+                return;
+            }
+            for (let i = 0; i < members.length; i++) {
+                const memberData = currentSelectedBiandui.member[i];
+                if (memberData) {
+                    // 有数据，填充
+                    updateMemberElement(members[i], memberData);
+                } else {
+                    // 空位，显示占位符
+                    setMemberPlaceholder(members[i]);
+                }
+            }
+        }
+    
+        // 将一个格子设置为占位符（空）
+        function setMemberPlaceholder(memberEl) {
+            const ps = memberEl.children;
+            ps[0].innerText = "{{干员名称}}";
+            ps[1].innerText = "{{职业}} {{星级}}";
+            ps[2].innerText = "{{再部署时间}}";
+            ps[3].innerText = "{{精英化状态}}";
+            ps[4].innerText = "{{技能编号}} {{技能名称}}";
+            ps[5].innerText = "{{cost}}";
+        }
+    
+        // 用 Member 对象更新格子元素
+        function updateMemberElement(memberEl, member) {
+            const ps = memberEl.children;
+            ps[0].innerText = member.name;
+            ps[1].innerText = member.job + " 星级 " + member.star;
+            ps[2].innerText = "再部署时间 " + member.replaceTime + "s";
+            ps[3].innerText = "精英等级" + member.selectedElite;
+            ps[4].innerText = "技能" + member.selectedSkill //+ " " + (member.skillName || "");
+            ps[5].innerText = "cost " + member.cost;
+        }
+    
+        // 清空所有格子（当无编队时）
+        function clearMemberDisplay() {
+            const members = document.getElementsByClassName("member");
+            for (let i = 0; i < members.length; i++) {
+                setMemberPlaceholder(members[i]);
+            }
+        }
+    
+        // ========== 添加编队 ==========
+        function add() {
+            const name = prompt("请输入编队名称");
+            if (!name) return;
+            const bd = new Biandui(name);
+            allBianDuiArray.push(bd);
+            renderSidebar();
+            // 自动选中新添加的编队
+            selectBiandui(allBianDuiArray.length - 1);
+            saveToStorage();
+        }
+    
+        // ========== 删除编队 ==========
+        function deleteBianDui(index) {
+            if (!confirm(`确定要删除编队“${allBianDuiArray[index].name}”吗？`)) return;
+            allBianDuiArray.splice(index, 1);
+            // 如果删除的是当前选中的编队，清除当前选中
+            if (currentSelectedBianduiIndex === index) {
+                currentSelectedBiandui = null;
+                currentSelectedBianduiIndex = -1;
+                clearMemberDisplay();
+            } else if (currentSelectedBianduiIndex > index) {
+                // 如果删除的编队在当前选中之前，当前选中索引减1
+                currentSelectedBianduiIndex--;
+            }
+            renderSidebar();
+            saveToStorage();
+        }
+    
+        // ========== 保存到浏览器 (localStorage) ==========
+        function saveBianDuiBrowser(index) {
+            // 实际上整个数组已经通过 saveToStorage 保存，但为了明确，我们可以单独提示
+            saveToStorage();
+            alert(`编队“${allBianDuiArray[index].name}”已保存到浏览器`);
+        }
+    
+        // ========== 下载单个编队为 JSON ==========
+        function downloadBianDui(index) {
+            const bd = allBianDuiArray[index];
+            if (!bd) return;
+            const dataStr = JSON.stringify(bd, null, 2);
+            downloadJSON(dataStr, `${bd.name}.json`);
+        }
+    
+        // ========== 下载所有编队 ==========
+        function downloadBianDuiAll() {
+            if (allBianDuiArray.length === 0) {
+                alert("没有编队可下载");
+                return;
+            }
+            const dataStr = JSON.stringify(allBianDuiArray, null, 2);
+            downloadJSON(dataStr, "all_biandui.json");
+        }
+    
+        // 通用下载 JSON 函数
+        function downloadJSON(content, filename) {
+            const blob = new Blob([content], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    
+        // ========== 提交按钮：将 inspector 数据填入当前选中的格子 ==========
+        function commit() {
+            // 检查是否选中了干员格子
+            if (!currentSelectedMember) {
+                alert("请先点击一个干员格子");
+                return;
+            }
+            // 检查是否选中了编队
+            if (!currentSelectedBiandui) {
+                alert("请先选择一个编队");
+                return;
+            }
+    
+            const selectedName = document.getElementById("select-name").value;
+            const selectedSkill = document.getElementById("select-skill").value;
+            const selectedElite = document.getElementById("select-elite").value;
+    
+            // 查找职业
+            let foundProfession = null;
+            for (let profession in ganyuanIndex) {
+                if (ganyuanIndex[profession].includes(selectedName)) {
+                    foundProfession = profession;
+                    break;
+                }
+            }
+            if (!foundProfession) {
+                alert(`未找到干员 ${selectedName} 的职业信息`);
+                return;
+            }
+    
+            const url = `data/${foundProfession}/${selectedName}.json`;
+            console.log("请求 URL:", url);
+    
+            const request = new XMLHttpRequest();
+            request.open("GET", url);
+            request.onload = function () {
+                if (request.status === 200) {
+                    try {
+                        const json = JSON.parse(request.responseText);
+                        // 创建 Member 对象
+                        const member = new Member(json, selectedSkill, selectedElite);
+                        // 更新当前选中的编队中的对应位置
+                        currentSelectedBiandui.member[currentSelectedMemberIndex] = member;
+                        // 更新格子显示
+                        updateMemberElement(currentSelectedMember, member);
+                        // 保存到 localStorage
+                        saveToStorage();
+                        console.log("已更新到当前编队");
+                    } catch (e) {
+                        alert("JSON 解析失败：" + e.message);
+                    }
+                } else {
+                    alert("请求失败或干员.json不存在 (状态码 " + request.status + ")");
+                }
+            };
+            request.onerror = () => alert("网络错误，无法加载干员数据");
+            request.send();
+        }
+    
+        // ========== 更新格子的辅助函数（兼容旧代码） ==========
+        function update(json, selectedSkill, selectedElite) {
+            // 此函数已在 commit 中被替换为 updateMemberElement，保留为空避免旧调用报错
+        }
+    
+        // ========== 事件绑定 ==========
+        // 点击干员格子高亮并记录索引
+        document.getElementById("member-container").addEventListener("click", function (e) {
+            const member = e.target.closest(".member");
+            if (!member) return;
+    
+            const allMembers = document.getElementsByClassName("member");
+            // 移除所有高亮
+            Array.from(allMembers).forEach(m => m.classList.remove("member-click"));
+            member.classList.add("member-click");
+    
+            currentSelectedMember = member;
+            currentSelectedMemberIndex = Array.from(allMembers).indexOf(member);
+        });
+    
+        // 页面加载时从 localStorage 读取
+        window.addEventListener("load", loadFromStorage);
+    
+        // 将函数挂载到全局，供 HTML 按钮调用
+        window.add = add;
+        window.downloadBianDuiAll = downloadBianDuiAll;
+        window.commit = commit;
+        // 以下是为了兼容旧代码中的 onclick 调用（有些按钮可能用了 onclick 属性，我们保留）
+        window.saveBianDuiBrowser = saveBianDuiBrowser;
+        window.downloadBianDui = downloadBianDui;
+        window.deleteBianDui = deleteBianDui; // 注意：新的 delete 需要 index 参数，所以按钮应传递 index，但我们在渲染时已经绑定事件，所以旧的内联 onclick 不会再用到
+        // 为了安全，可以删除内联 onclick，但为了兼容，我们保留函数但使其失效，或者重新定义
+        // 我们已经在 renderSidebar 中移除了内联 onclick，所以下面可以保留空函数避免报错
+        window.saveBianDuiBrowser = saveBianDuiBrowser;
+        window.downloadBianDui = downloadBianDui;
+        window.deleteBianDui = deleteBianDui;
+    </script>
+</body>
+</html>

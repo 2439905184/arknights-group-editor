@@ -1,0 +1,14 @@
+{
+    "name": "克洛丝",
+    "star": 3,
+    "cost": "9-11",
+    "replaceTime": 70,
+    "skills":{
+        "1":{
+            "name": "二连射·自动",
+            "description": "下次攻击时连续射击2次，每次射击造成相当于攻击力140%的物理伤害"
+        }
+    },
+    "job":"狙击",
+    "elitization":1
+}

@@ -1,0 +1,10 @@
+{
+    "name": "杜林",
+    "star": 2,
+    "cost": "12",
+    "replaceTime": 70,
+    "skills":{
+    },
+    "job":"术师",
+    "elitization":1
+}

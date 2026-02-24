@@ -1,0 +1,14 @@
+{
+    "name": "炎熔",
+    "star": 3,
+    "cost": "27-30",
+    "replaceTime": 70,
+    "skills":{
+        "1":{
+            "name": "战术技能·α型",
+            "description": "攻击速度+50"
+        }
+    },
+    "job":"术师",
+    "elitization":1
+}

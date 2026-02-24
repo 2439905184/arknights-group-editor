@@ -1,0 +1,14 @@
+{
+    "name": "米格鲁",
+    "star": 3,
+    "cost": "16-18",
+    "replaceTime": 70,
+    "skills":{
+        "1":{
+            "name": "防御力强化·α型",
+            "description": "防御力+50%"
+        }
+    },
+    "job":"重装",
+    "elitization":1
+}

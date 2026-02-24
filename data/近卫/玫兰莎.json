@@ -1,0 +1,14 @@
+{
+    "name": "玫兰莎",
+    "star": 3,
+    "cost": "13→15",
+    "replaceTime": 70,
+    "skills":{
+        "1": {
+            "name": "攻击力强化·α型",
+            "description": "攻击力+50%"
+        }
+    },
+    "job":"近卫",
+    "elitization":1
+}
